@@ -8,7 +8,7 @@ Threshold needs swiftDialog 2.5.0 or later and **never installs it itself** in f
 
 ## 2. Upload and deploy the package
 
-1. Upload `Threshold-<version>.pkg` to Jamf Pro (*Settings > Computer management > Packages*).
+1. Download `Threshold-<version>.pkg` from the [latest release](https://github.com/qlabssoftware/threshold/releases/latest) and upload it to Jamf Pro (*Settings > Computer management > Packages*).
 2. Create a policy: trigger *Recurring Check-in*, frequency *Once per computer*, scope your pilot Mac, add the package.
 
 The package installs:

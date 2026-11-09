@@ -1,6 +1,6 @@
 # Threshold
 
-> **Pre-1.0.** Config keys and behavior may still change. Pilot on a few Macs first.
+> **Download:** [latest release](https://github.com/qlabssoftware/threshold/releases/latest) (signed and notarized .pkg). Pilot on a few Macs first.
 
 Threshold makes sure every Mac is up to date **before** the user starts working. At the first login after each restart it checks the apps you list, and if any are behind it blurs the screen, installs the updates, verifies them and releases the desktop. Combined with a regular forced restart, updates land without prompts, deferrals or nagging.
 
