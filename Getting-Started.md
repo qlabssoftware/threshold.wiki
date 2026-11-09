@@ -50,7 +50,7 @@ Threshold doesn't install apps itself. It runs a Jamf policy for each one. Examp
    | Target version | the Chrome version you want everyone on |
    | Jamf trigger | `threshold-chrome` |
 
-   (Choose **Cached package** instead to install a package from the Jamf Waiting Room. See [[Recipes]].)
+   (Choose **Cached package** instead to install a package from the Jamf Waiting Room. See [[Package Values]] for how to get the SHA-256 and Team ID.)
 
 6. Scope the profile to your test Mac and save.
 

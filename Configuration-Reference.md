@@ -82,6 +82,8 @@ Any `health*` key turns on the health check for that item. Use them for VPN/ZTNA
 
 ## Finding the values
 
+Step-by-step instructions: [[Package Values]].
+
 ```sh
 # installed version
 defaults read "/Applications/Google Chrome.app/Contents/Info" CFBundleShortVersionString

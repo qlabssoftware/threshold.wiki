@@ -25,7 +25,7 @@ Start with `results.json` (see [[Results and Monitoring]]) and `threshold check`
 | `quarantined` | Failed 3 times for this target. Fix the cause, then bump `targetVersion` (or reset, see below). |
 | `version unchanged (...)` | The installer ran but the version didn't change. Common: Jamf policy not scoped to this Mac, wrong package, `targetVersion` higher than the package delivers, `versionKey` reading the wrong field. |
 | `cached package missing` | No file at `packagePath`. Did the cache policy run? Add a `fallbackTrigger`. |
-| `cached package checksum mismatch` | `sha256` doesn't match the file. Re-run `shasum -a 256`. |
+| `cached package checksum mismatch` | `sha256` doesn't match the file. Recompute it on the cached file, see [[Package Values]]. |
 | `cached package signature invalid` / `team ID mismatch` | Package unsigned, or signed by someone else. Check with `pkgutil --check-signature`. |
 | `cached package in untrusted location` | A folder in the path isn't root-owned or is writable by others. Use the Jamf Waiting Room. |
 | `hook not trusted` | Hook script or a parent folder isn't root-owned / is writable. See [[Security and Trust]]. |

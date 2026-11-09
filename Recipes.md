@@ -25,7 +25,7 @@ Jamf side:
 1. Policy **Cache Cisco**: package, action *Cache*, recurring check-in, once per computer per version.
 2. Policy **Install Cisco**: same package, action *Install*, custom event `threshold-cisco`, frequency *Ongoing*.
 
-Each version bump: new package in both policies, new `targetVersion` and `sha256` in the profile.
+Each version bump: new package in both policies, new `targetVersion` and `sha256` in the profile. How to get the SHA-256, Team ID and version: [[Package Values]].
 
 ## App from a Jamf policy
 

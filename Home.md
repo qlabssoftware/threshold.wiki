@@ -17,6 +17,7 @@ Threshold makes sure every Mac is up to date **before** the user starts working.
 | [[Getting Started]] | Pilot on one Jamf Mac in about 20 minutes |
 | [[How It Works]] | The login flow, the cap rule, network wait, quarantine |
 | [[Configuration Reference]] | Every profile key |
+| [[Package Values]] | How to get a package's SHA-256, Team ID and version |
 | [[Recipes]] | Copy-paste profiles: VPN client, Jamf policy, Chrome, hooks |
 | [[Results and Monitoring]] | `results.json`, the extension attribute, logs, `threshold check` |
 | [[Troubleshooting]] | What each result means and how to fix it |

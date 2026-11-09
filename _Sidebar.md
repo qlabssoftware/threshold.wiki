@@ -7,6 +7,7 @@
 **Configure**
 - [[Configuration Reference]]
 - [[Recipes]]
+- [[Package Values]]
 
 **Operate**
 - [[Results and Monitoring]]
