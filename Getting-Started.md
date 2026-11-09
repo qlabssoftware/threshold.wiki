@@ -24,7 +24,7 @@ Threshold uses [swiftDialog](https://github.com/swiftDialog/swiftDialog) (2.5.0 
    - **Frequency:** Once per computer
    - **Scope:** your test Mac
 
-It's safe to install while someone is working. Nothing appears until the next restart.
+It's safe to install while someone is working. Nothing appears until the next restart (exception: if the Mac restarted less than 10 minutes ago, it counts as that restart's login).
 
 ## Step 3: Create the install policy for your app
 
