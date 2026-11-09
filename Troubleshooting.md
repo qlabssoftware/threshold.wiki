@@ -39,10 +39,18 @@ Start with `results.json` (see [[Results and Monitoring]]) and `threshold check`
 | `cancelled at cap` | A Jamf policy was still downloading at the cap. Slow network or big package; consider a cached package. |
 | `invalid config: ...` | That item's keys are wrong. The message says which. |
 
-## BLOCKED: swiftDialog missing, too old or untrusted
+## BLOCKED: swiftDialog ...
 
-- Is it installed? `/usr/local/bin/dialog --version` (needs 2.5.0+).
-- Is it trusted? `ls -ld /usr/local /usr/local/bin` and `ls -l /usr/local/bin/dialog`. On Macs migrated from Intel or with Homebrew, `/usr/local/bin` is often owned by a user. Threshold then falls back to the binary inside `/Library/Application Support/Dialog/Dialog.app`, which must be root-owned. Reinstalling swiftDialog's official package fixes it.
+The message says which check failed:
+
+| Message | Meaning and fix |
+|---|---|
+| `swiftDialog missing or untrusted` | Not installed, or a file or folder in its path isn't root-owned / is writable by others. Threshold runs swiftDialog as root, so it refuses anything a user could have replaced. Check `ls -ld /usr/local /usr/local/bin` and `ls -l /usr/local/bin/dialog`. If `/usr/local/bin` is user-owned (common after Migration Assistant or Homebrew on Intel), Threshold falls back to the binary inside `/Library/Application Support/Dialog/Dialog.app`. Reinstalling swiftDialog's official package fixes that copy. |
+| `swiftDialog version check failed (timed out after 60s)` | `dialog --version` didn't answer, twice. The Mac was very busy at login. Retried next login. If it repeats, run `time /usr/local/bin/dialog --version` on that Mac. |
+| `swiftDialog version check failed (exited N: ...)` | `dialog --version` returned an error. The output after the colon is what it printed. Reinstall swiftDialog. |
+| `swiftDialog X older than 2.5.0` | Update swiftDialog. |
+
+Before 1.0.1, all of these showed as `swiftDialog missing, too old or untrusted`, and the version check gave up after 10 seconds.
 
 ## STILL RUNNING
 

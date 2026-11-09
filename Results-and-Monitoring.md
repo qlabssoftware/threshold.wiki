@@ -38,7 +38,7 @@ Item `state`: `done`, `failed`, `skipped`, `stillRunning`.
 | `FAILED: id,...` | These items failed. |
 | `STILL RUNNING: id,...` | These installs were still running at the cap. |
 | `QUARANTINED: id,...` | Skipped after repeated failures. |
-| `BLOCKED: reason` | Nothing could run (e.g. swiftDialog missing, too old or untrusted). |
+| `BLOCKED: reason` | Nothing could run (e.g. `swiftDialog missing or untrusted`). See [[Troubleshooting]].. |
 | `DISABLED` | `enabled` is `false`. |
 | `CONFIG ERROR: ...` | The global config is invalid. |
 | `ERROR: ...` | Internal problem (e.g. boot session unknown, could not save state). |
