@@ -21,7 +21,6 @@ Threshold makes sure every Mac is up to date **before** the user starts working.
 | [[Results and Monitoring]] | `results.json`, the extension attribute, logs, `threshold check` |
 | [[Troubleshooting]] | What each result means and how to fix it |
 | [[Security and Trust]] | What Threshold will and won't run as root |
-| [[Building and Signing]] | Building, signing and notarizing the package |
 | [[Testing]] | The Tart VM end-to-end suite |
 | [[Uninstall]] | Removing it cleanly |
 | [[FAQ]] | Short answers |

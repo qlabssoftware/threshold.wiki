@@ -15,7 +15,6 @@
 - [[Uninstall]]
 
 **Develop**
-- [[Building and Signing]]
 - [[Testing]]
 
 [[FAQ]]

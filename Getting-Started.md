@@ -58,7 +58,6 @@ cat "/Library/Application Support/Threshold/results.json"
 
 ## Pilot checklist
 
-- [ ] Package passes Gatekeeper: `spctl -a -vv -t install Threshold-<version>.pkg` shows `accepted` and `Notarized Developer ID`.
 - [ ] `threshold check` shows `testMode: false` and the expected plan.
 - [ ] `/usr/local/bin/dialog` and `/usr/local/bin/jamf` pass the [[Security and Trust]] rules (`ls -ld /usr/local /usr/local/bin`).
 - [ ] Neither `THRESHOLD_TEST_MODE` nor `THRESHOLD_ALLOW_UNSIGNED` exists in `/Library/Application Support/Threshold/`.
