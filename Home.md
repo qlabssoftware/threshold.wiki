@@ -35,7 +35,9 @@ Threshold makes sure every Mac is up to date **before** the user starts working.
 
 ## Acknowledgements
 
-The blur and progress window are [swiftDialog](https://github.com/swiftDialog/swiftDialog), created by Bart Reardon and maintained by the swiftDialog project (MIT License, © CSIRO). Threshold doesn't include it; install it separately. Thank you to everyone who works on it.
+Threshold wouldn't be possible without [swiftDialog](https://github.com/swiftDialog/swiftDialog) by **Bart Reardon**. The blurred full-screen window, the live progress list and the "still updating" message are all swiftDialog. Huge thanks to Bart and everyone who contributes to swiftDialog for building and maintaining such a great tool for the Mac admin community. 🙏
+
+swiftDialog is MIT-licensed and installed separately; Threshold doesn't include it.
 
 ---
 Threshold is free and open source under the [Apache License 2.0](https://github.com/qlabssoftware/threshold/blob/main/LICENSE).
