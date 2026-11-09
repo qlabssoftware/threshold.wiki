@@ -1,0 +1,94 @@
+# Configuration Reference
+
+Preference domain: **`com.qlabs.threshold`**. Only managed (MDM-delivered) preferences are read; anything a user sets locally is ignored.
+
+A working profile needs only `items`. Each version bump means editing `targetVersion` (and `sha256` for a cached package).
+
+Jamf Pro users: load `Packaging/com.qlabs.threshold.schema.json` as a custom schema and you get a form for all of this. Others: start from `Packaging/example.mobileconfig`.
+
+## Global keys
+
+All optional.
+
+| Key | Type | Default | Meaning |
+|---|---|---|---|
+| `items` | array | `[]` | Updates to run, in order. |
+| `enabled` | boolean | `true` | Kill switch. `false` = do nothing, report `DISABLED`. |
+| `capSeconds` | integer 30–3600 | `300` | When the blur lifts, no matter what. See [How It Works](How-It-Works#the-cap-rule). |
+| `title` | string | `Updating your Mac` | Dialog title. |
+| `message` | string | `Installing important updates. This usually takes a few minutes.` | Dialog message. |
+| `icon` | string | none | Dialog icon: path or URL (your logo). |
+| `supportText` | string | `If this keeps happening, contact IT.` | Shown when something fails. |
+
+### Advanced
+
+The defaults suit most fleets.
+
+| Key | Type | Default | Meaning |
+|---|---|---|---|
+| `networkWaitSeconds` | integer 0–300 | `30` | How long to wait for the Jamf Pro server at login before skipping Jamf items. Counts against the cap. `0` = don't wait. |
+| `maxConsecutiveFailures` | integer ≥ 1 | `3` | Failures in a row (same target) before an item is quarantined. |
+| `minBatteryPercent` | integer 0–100 | `20` | On battery, skip installs below this. |
+| `requireAC` | boolean | `false` | Only install on AC power. |
+| `minFreeDiskGB` | number ≥ 0 | `5` | Skip installs below this much free space. |
+| `ignoredUsers` | array of strings | `[]` | Short names that never trigger Threshold (local admin, kiosk). |
+
+**An invalid global value means nothing runs** (`CONFIG ERROR: ...`). It never locks the screen.
+
+### Fixed values (not configurable)
+
+- swiftDialog ≥ 2.5.0 at `/usr/local/bin/dialog`, else the binary inside `/Library/Application Support/Dialog/Dialog.app`.
+- jamf at `/usr/local/bin/jamf`, else `/usr/local/jamf/bin/jamf`.
+- Health checks: 60 s each. Hook scripts: 120 s each. Both always within the cap.
+
+Removed keys (`swiftDialogPath`, `jamfBinaryPath`, `minSwiftDialogVersion`, `healthTimeoutSeconds`, `hookTimeoutSeconds`, `networkCritical`) are ignored if an old profile still sets them.
+
+## Item keys
+
+### Required
+
+| Key | Type | Meaning |
+|---|---|---|
+| `id` | string | Stable ID for state, logs and results. Letters, digits, `.` `_` `-`. Unique. |
+| `appPath` **or** `versionCommand` | string | Where to read the installed version: an app bundle, or a shell command (run as root with `/bin/sh -c`, 30 s limit) that prints the version. Exactly one. |
+| `targetVersion` | string | Minimum acceptable version. **Always use a string** (`"5.10"`, not `5.10`; a plist real turns `5.10` into `5.1`). |
+| `source` | `jamfTrigger` / `cachedPackage` | Where the installer comes from. |
+
+### Required by source
+
+| Source | Keys |
+|---|---|
+| `jamfTrigger` | `trigger`: Jamf custom event name, no spaces. |
+| `cachedPackage` | `packagePath`: absolute path to the `.pkg`, in a root-owned folder. `sha256`: 64 hex characters. `teamID`: 10-character Apple Team ID of the signer. |
+
+### Optional
+
+| Key | Type | Default | Meaning |
+|---|---|---|---|
+| `displayName` | string | `id` | Name in the dialog. |
+| `icon` | string | the app's icon | Icon for the dialog row. |
+| `versionKey` | string | `CFBundleShortVersionString` | Info.plist key to read (e.g. `CFBundleVersion`). |
+| `fallbackTrigger` | string | none | `cachedPackage` only. Jamf event to run if the package is unusable. |
+| `healthProcess` | string | none | After install, this process must be running. |
+| `healthCommand` | string | none | After install, this shell command (run as root) must exit 0. |
+| `healthURL` | string | none | After install, this http(s) URL must respond. |
+| `timeoutSeconds` | integer > 0 | `capSeconds` | Per-item limit. |
+| `preInstallScript` | string | none | Absolute path. Runs before install; failure skips the item. |
+| `postInstallScript` | string | none | Absolute path. Runs after the version check; failure marks it failed but doesn't undo the install. |
+
+Any `health*` key turns on the health check for that item. Use them for VPN/ZTNA clients so nobody gets released onto a Mac with no network.
+
+**An invalid item is skipped and reported; other items still run.**
+
+## Finding the values
+
+```sh
+# installed version
+defaults read "/Applications/Google Chrome.app/Contents/Info" CFBundleShortVersionString
+
+# sha256 of a package
+shasum -a 256 MyApp.pkg
+
+# Team ID of a signed package (the 10 characters in parentheses)
+pkgutil --check-signature MyApp.pkg
+```
