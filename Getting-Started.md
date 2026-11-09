@@ -1,54 +1,76 @@
 # Getting Started
 
-A pilot on one Jamf-enrolled Mac. You'll end with Threshold updating one app at login.
+Set up Threshold on one test Mac in Jamf Pro. At the end, Threshold will update one app at login.
 
-## 1. Make sure swiftDialog is on the Mac
+You need: a test Mac (Apple silicon, macOS 14+) and the files from the [latest release](https://github.com/qlabssoftware/threshold/releases/latest):
+- `Threshold-<version>.pkg`
+- `com.qlabs.threshold.schema.json`
+- `threshold-ea.sh` (optional)
 
-Threshold needs swiftDialog 2.5.0 or later and **never installs it itself** in front of a user. Deploy it with your usual Jamf policy first. If it's missing, Threshold does nothing and reports `BLOCKED`.
+---
 
-## 2. Upload and deploy the package
+## Step 1: Install swiftDialog
 
-1. Download `Threshold-<version>.pkg` from the [latest release](https://github.com/qlabssoftware/threshold/releases/latest) and upload it to Jamf Pro (*Settings > Computer management > Packages*).
-2. Create a policy: trigger *Recurring Check-in*, frequency *Once per computer*, scope your pilot Mac, add the package.
+Threshold uses [swiftDialog](https://github.com/swiftDialog/swiftDialog) (2.5.0 or later) for its screen. Install it on the test Mac with a normal Jamf policy.
 
-The package installs:
-- `/Library/Application Support/Threshold/threshold` (the binary)
-- `/Library/LaunchDaemons/com.qlabs.threshold.plist` (loaded right away)
+> Threshold won't install swiftDialog for you. Without it, Threshold does nothing.
 
-Installing mid-session is safe: nothing blurs until the next restart.
+## Step 2: Install Threshold
 
-## 3. Create the configuration profile
+1. In Jamf Pro, upload `Threshold-<version>.pkg` (**Settings → Packages**).
+2. Create a policy:
+   - **Package:** `Threshold-<version>.pkg`
+   - **Trigger:** Recurring Check-in
+   - **Frequency:** Once per computer
+   - **Scope:** your test Mac
 
-1. *Computers > Configuration Profiles > New > Application & Custom Settings > External Applications > Add > Custom Schema*.
-2. Preference domain: `com.qlabs.threshold`.
-3. Paste the contents of `Packaging/com.qlabs.threshold.schema.json`. You now get a form for every key.
-4. Add one item. The simplest is a Jamf policy:
-   - `id`: `google-chrome`
-   - `appPath`: `/Applications/Google Chrome.app`
-   - `targetVersion`: the version you want everyone on
-   - `source`: `jamfTrigger`
-   - `trigger`: `threshold-chrome`
-5. Scope to the pilot Mac.
+It's safe to install while someone is working. Nothing appears until the next restart.
 
-Then create a Jamf policy that installs Chrome with custom event `threshold-chrome`, frequency *Ongoing*, scoped to the same Mac. See [[Recipes]] for the cached-package (VPN) version.
+## Step 3: Create the install policy for your app
 
-## 4. (Optional) Extension attribute
+Threshold doesn't install apps itself. It runs a Jamf policy for each one. Example with Google Chrome:
 
-*Settings > Computer management > Extension attributes > New*, input type *Script*, paste `Packaging/threshold-ea.sh`. It reports the last result (`OK`, `FAILED: ...`, etc.). See [[Results and Monitoring]].
+1. Create a policy that installs Chrome.
+2. **Trigger:** Custom, event name `threshold-chrome`
+3. **Frequency:** Ongoing
+4. **Scope:** your test Mac
 
-## 5. Validate before restarting
+## Step 4: Create the configuration profile
 
-On the Mac:
+1. **Computers → Configuration Profiles → New**
+2. Add **Application & Custom Settings → External Applications → Add**
+3. **Source:** Custom Schema. **Preference domain:** `com.qlabs.threshold`
+4. Paste the contents of `com.qlabs.threshold.schema.json`. You now get a form.
+5. Add one item to **items**:
+
+   | Field | Value |
+   |---|---|
+   | id | `google-chrome` |
+   | appPath | `/Applications/Google Chrome.app` |
+   | targetVersion | the Chrome version you want everyone on |
+   | source | `jamfTrigger` |
+   | trigger | `threshold-chrome` |
+
+6. Scope the profile to your test Mac and save.
+
+## Step 5: Check it (optional)
+
+On the test Mac, in Terminal:
 
 ```sh
 sudo "/Library/Application Support/Threshold/threshold" check
 ```
 
-Confirm `testMode` is `false` and `plan.work` lists your item (or `upToDate` does, if it's already current). See [Results and Monitoring](Results-and-Monitoring#threshold-check).
+Your item should appear under `work` (it will be updated) or `upToDate` (it's already current).
 
-## 6. Restart and log in
+## Step 6: Restart and log in
 
-To see the blur, the installed version must be **below** `targetVersion`. After login you'll see the blurred progress screen, the item go *Waiting → Installing → Verifying → Done*, and then the desktop.
+For the test, make sure Chrome on the Mac is **older** than `targetVersion`.
+
+Restart and log in. You'll see:
+1. The screen blurs with a progress window.
+2. Chrome goes **Waiting → Installing → Verifying → Done**.
+3. The blur lifts and the desktop is ready.
 
 Check the result:
 
@@ -56,10 +78,13 @@ Check the result:
 cat "/Library/Application Support/Threshold/results.json"
 ```
 
-## Pilot checklist
+`"overall" : "OK"` means it worked.
 
-- [ ] `threshold check` shows `testMode: false` and the expected plan.
-- [ ] `/usr/local/bin/dialog` and `/usr/local/bin/jamf` pass the [[Security and Trust]] rules (`ls -ld /usr/local /usr/local/bin`).
-- [ ] Neither `THRESHOLD_TEST_MODE` nor `THRESHOLD_ALLOW_UNSIGNED` exists in `/Library/Application Support/Threshold/`.
-- [ ] After a restart, `results.json` shows the plan you expected and `overall: OK`.
-- [ ] Try it on Wi-Fi only (no Ethernet), to see how the network wait behaves at login.
+---
+
+## Next steps
+
+- **Report results to Jamf:** add `threshold-ea.sh` as an extension attribute (**Settings → Extension Attributes → New**, input type **Script**). See [[Results and Monitoring]].
+- **VPN clients and other network apps:** install from a cached package instead. See [[Recipes]].
+- **All settings:** [[Configuration Reference]].
+- **Something didn't work?** [[Troubleshooting]].
