@@ -33,5 +33,9 @@ Threshold makes sure every Mac is up to date **before** the user starts working.
 - An MDM that can deploy a custom settings payload
 - Jamf Pro, only if you use `jamfTrigger` items
 
+## Acknowledgements
+
+The blur and progress window are [swiftDialog](https://github.com/swiftDialog/swiftDialog), created by Bart Reardon and maintained by the swiftDialog project (MIT License, © CSIRO). Threshold doesn't include it; install it separately. Thank you to everyone who works on it.
+
 ---
 Threshold is free and open source under the [Apache License 2.0](https://github.com/qlabssoftware/threshold/blob/main/LICENSE).
