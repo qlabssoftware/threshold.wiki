@@ -34,4 +34,4 @@ Threshold makes sure every Mac is up to date **before** the user starts working.
 - Jamf Pro, only if you use `jamfTrigger` items
 
 ---
-Threshold is free and open source under the [MIT License](https://github.com/qlabssoftware/threshold/blob/main/LICENSE).
+Threshold is free and open source under the [Apache License 2.0](https://github.com/qlabssoftware/threshold/blob/main/LICENSE).
