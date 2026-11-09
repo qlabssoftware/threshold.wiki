@@ -41,15 +41,16 @@ Threshold doesn't install apps itself. It runs a Jamf policy for each one. Examp
 2. Add **Application & Custom Settings → External Applications → Add**
 3. **Source:** Custom Schema. **Preference domain:** `com.qlabs.threshold`
 4. Paste the contents of `com.qlabs.threshold.schema.json`. You now get a form.
-5. Add one item to **items**:
+5. Under **Items**, click **Add**, then choose **Jamf policy (custom trigger)**. Fill in:
 
    | Field | Value |
    |---|---|
-   | id | `google-chrome` |
-   | appPath | `/Applications/Google Chrome.app` |
-   | targetVersion | the Chrome version you want everyone on |
-   | source | `jamfTrigger` |
-   | trigger | `threshold-chrome` |
+   | ID | `google-chrome` |
+   | App path | `/Applications/Google Chrome.app` |
+   | Target version | the Chrome version you want everyone on |
+   | Jamf trigger | `threshold-chrome` |
+
+   (Choose **Cached package** instead to install a package from the Jamf Waiting Room. See [[Recipes]].)
 
 6. Scope the profile to your test Mac and save.
 
