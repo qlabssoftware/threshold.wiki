@@ -24,6 +24,10 @@ Threshold uses [swiftDialog](https://github.com/swiftDialog/swiftDialog) (2.5.0 
    - **Frequency:** Once per computer
    - **Scope:** your test Mac
 
+**Or install it during PreStage enrollment:** the package is a signed distribution package, so you can add it under **PreStage Enrollments → your PreStage → Enrollment Packages** (it must be on a cloud or HTTPS distribution point). Install swiftDialog the same way so both are there before the first login.
+
+> At the first login after Setup Assistant, Threshold runs like any other first login. Apps that aren't installed yet are skipped, so usually nothing happens. If you also use a swiftDialog onboarding tool at first login (for example Setup Your Mac), scope the Threshold profile to a smart group that leaves out Macs still onboarding, so the two screens don't overlap. Threshold does nothing without its profile.
+
 It's safe to install while someone is working. Nothing appears until the next restart (exception: if the Mac restarted less than 10 minutes ago, it counts as that restart's login).
 
 ## Step 3: Create the install policy for your app
