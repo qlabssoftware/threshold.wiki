@@ -18,7 +18,8 @@ All optional.
 | `title` | string | `Updating your Mac` | Dialog title. |
 | `message` | string | `Installing important updates. This usually takes a few minutes.` | Dialog message. |
 | `icon` | string | none | Dialog icon: path or URL (your logo). |
-| `supportText` | string | `If this keeps happening, contact IT.` | Shown when something fails. |
+| `windowStyle` | string | `modern` | `modern`: app cards with a progress bar (swiftDialog 3.0.1+). `classic`: a simple list. With swiftDialog older than 3.0.1, Threshold uses `classic` automatically. Both follow the user's light or dark mode. |
+| `supportText` | string | `If this keeps happening, contact IT.` | Shown when something fails (classic window only). |
 
 ### Advanced
 

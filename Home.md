@@ -29,7 +29,7 @@ Threshold makes sure every Mac is up to date **before** the user starts working.
 ## Requirements
 
 - Apple silicon, macOS 14 or later
-- [swiftDialog](https://github.com/swiftDialog/swiftDialog) 2.5.0 or later
+- [swiftDialog](https://github.com/swiftDialog/swiftDialog) 3.0.1 or later (2.5.0 works, with the classic window)
 - An MDM that can deploy a custom settings payload
 - Jamf Pro, only if you use `jamfTrigger` items
 

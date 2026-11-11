@@ -11,7 +11,7 @@ You need: a test Mac (Apple silicon, macOS 14+) and the files from the [latest r
 
 ## Step 1: Install swiftDialog
 
-Threshold uses [swiftDialog](https://github.com/swiftDialog/swiftDialog) (2.5.0 or later) for its screen. Install it on the test Mac with a normal Jamf policy.
+Threshold uses [swiftDialog](https://github.com/swiftDialog/swiftDialog) for its screen: 3.0.1 or later for the modern card view, or 2.5.0 or later for the classic list. Install it on the test Mac with a normal Jamf policy.
 
 > Threshold won't install swiftDialog for you. Without it, Threshold does nothing.
 

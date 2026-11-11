@@ -41,3 +41,14 @@ No. Apple silicon, macOS 14+.
 
 **How do I test a profile without restarting?**
 `sudo "/Library/Application Support/Threshold/threshold" check`. See [Results and Monitoring](Results-and-Monitoring#threshold-check).
+
+## Can I change how the window looks?
+
+Set **Window style** in the profile:
+
+- **Modern** (default): each app is a card with its icon, a green check when done, a red ✕ with the reason when it fails, and a progress bar. Needs swiftDialog 3.0.1 or later.
+- **Classic**: a simple list with a status next to each app. Works with swiftDialog 2.5.0 or later.
+
+If a Mac has swiftDialog older than 3.0.1, Threshold uses Classic there automatically. Both follow the user's light or dark mode. Title, message and icon apply to both.
+
+Note: the modern window uses swiftDialog's shared command file, `/var/tmp/dialog.log`, while it is on screen (swiftDialog's Inspect Mode always reads that file). Threshold creates it fresh, owned by root, and removes it when the window closes. Avoid running another swiftDialog script at the same moment as the login update.

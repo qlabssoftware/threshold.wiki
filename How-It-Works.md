@@ -79,7 +79,7 @@ The blur lifts at `capSeconds` (default 300). No exceptions. At the cap:
 
 How Threshold tells *waiting* from *installing* in a Jamf policy: while `jamf policy` has no child processes, or only `curl`, `jamfAgent`, `sleep`, `logger`, `jamfHelper`, it's waiting. As soon as anything else appears under it (`installer`, a script, `ditto`, `softwareupdate`, …) it's installing, for good. When unsure, it assumes installing.
 
-The dialog has its own timer too, so the blur lifts even if the daemon crashes.
+The window has its own timer too (`capSeconds` + 60 s), so the blur lifts even if the daemon crashes.
 
 ## Quarantine
 
