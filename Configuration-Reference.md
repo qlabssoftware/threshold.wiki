@@ -19,6 +19,8 @@ All optional.
 | `message` | string | `Installing important updates. This usually takes a few minutes.` | Dialog message. |
 | `icon` | string | none | Dialog icon: path or URL (your logo). |
 | `windowStyle` | string | `modern` | `modern`: app cards with a progress bar (swiftDialog 3.0.1+). `classic`: a simple list. With swiftDialog older than 3.0.1, Threshold uses `classic` automatically. Both follow the user's light or dark mode. |
+| `blurScreen` | bool | `true` | `false`: no blur; the progress window shows over a usable desktop (it still can't be closed). For testing and gentler rollouts. Users can work, or restart, while updates install. |
+| `statusLog` | string | none | Full path of a log file (e.g. `/var/log/install.log`). While an app waits or installs, the newest line of the log is shown under it, with the timestamp, host and process prefix removed. Users see this text. |
 | `supportText` | string | `If this keeps happening, contact IT.` | Shown when something fails (classic window only). |
 
 ### Advanced

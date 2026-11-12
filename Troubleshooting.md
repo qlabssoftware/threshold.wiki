@@ -70,3 +70,7 @@ Quarantine is tied to the exact `targetVersion` string, so either:
 ## Something else
 
 Collect `results.json`, the output of `threshold check`, and `log show --predicate 'subsystem == "com.qlabs.threshold"' --last 1d --info`.
+
+## An install hangs behind the blur
+
+A policy or script that opens a window and waits for a click (for example `xcode-select --install`) waits forever behind the blur. On a test Mac, set **Blur the screen** off, restart and log in: you'll see the window. Use a silent install method instead (a package, or `installer -pkg`). Set **Status log** to `/var/log/install.log` to watch progress under the app while it installs.

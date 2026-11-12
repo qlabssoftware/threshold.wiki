@@ -52,3 +52,14 @@ Set **Window style** in the profile:
 If a Mac has swiftDialog older than 3.0.1, Threshold uses Classic there automatically. Both follow the user's light or dark mode. Title, message and icon apply to both.
 
 Note: the modern window uses swiftDialog's shared command file, `/var/tmp/dialog.log`, while it is on screen (swiftDialog's Inspect Mode always reads that file). Threshold creates it fresh, owned by root, and removes it when the window closes. Avoid running another swiftDialog script at the same moment as the login update.
+
+## Can I see what's happening while the blur is up?
+
+Two settings help, and both work with any MDM:
+
+- **Status log** (`statusLog`): the full path of any log file. While an app waits or installs, the newest line of that log appears under the app, for example `PackageKit: Extracting files`. `/var/log/install.log` is a good choice. Your own install scripts can write their own log and you can point Threshold at it. Users see the text, so keep noisy or sensitive logs for test Macs. It shows the newest line of the whole file, so other activity in the same log can briefly appear.
+- **Blur the screen** (`blurScreen`) off: on a test Mac, the progress window shows without the blur, so you can open Terminal, run `tail -f` on any log, and see any window a policy opens (for example a hidden `xcode-select --install` prompt).
+
+## Does the Mac stay awake during updates?
+
+Yes. While the blur is up, Threshold keeps the display and the Mac awake (like `caffeinate`). If an install is still running when the blur lifts, the Mac stays awake until it finishes; the display may sleep as usual. When everything is done, normal sleep settings apply again. Closing the lid still sleeps a laptop.
