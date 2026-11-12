@@ -72,6 +72,7 @@ Removed keys (`swiftDialogPath`, `jamfBinaryPath`, `minSwiftDialogVersion`, `hea
 | `icon` | string | the app's icon | Icon for the dialog row. |
 | `versionKey` | string | `CFBundleShortVersionString` | Info.plist key to read (e.g. `CFBundleVersion`). |
 | `fallbackTrigger` | string | none | `cachedPackage` only. Jamf event to run if the package is unusable. |
+| `installIfMissing` | bool | `false` | `true`: if the app isn't on the Mac (new builds), install it, then verify the version from `appPath` as usual. `false`: missing apps are skipped. |
 | `healthProcess` | string | none | After install, this process must be running. |
 | `healthCommand` | string | none | After install, this shell command (run as root) must exit 0. |
 | `healthURL` | string | none | After install, this http(s) URL must respond. |

@@ -63,3 +63,9 @@ Two settings help, and both work with any MDM:
 ## Does the Mac stay awake during updates?
 
 Yes. While the blur is up, Threshold keeps the display and the Mac awake (like `caffeinate`). If an install is still running when the blur lifts, the Mac stays awake until it finishes; the display may sleep as usual. When everything is done, normal sleep settings apply again. Closing the lid still sleeps a laptop.
+
+## Can Threshold install apps on new builds?
+
+Yes. Turn on **Install if missing** (`installIfMissing`) for each app that should be installed when it isn't on the Mac yet. Threshold then installs it at the first login and checks the version from the App path as usual. Leave it off for apps that should only be updated where people already have them.
+
+Every Mac in the profile's scope that lacks the app will get it, so scope the profile (or a separate new-build profile) accordingly.

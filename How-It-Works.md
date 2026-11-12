@@ -21,7 +21,7 @@ The profile is read at boot and again at login. If the boot copy has no items (M
 ## For each item
 
 1. **Read the installed version** from the app's `Info.plist` (`appPath`) or from `versionCommand`.
-   **Not installed → skipped ("not installed").** Threshold updates apps; it never installs one a Mac doesn't have. Unreadable version → skipped.
+   **Not installed → skipped ("not installed")**, unless the item has `installIfMissing`: then it's installed like any out-of-date app (new builds). Unreadable version → skipped.
 2. **Compare with `targetVersion`.** Dotted-numeric: `5.10` is newer than `5.9`. Already at or above target → up to date, skip.
 3. **Plan.** Skipped here, before any blur, if: the item is quarantined, a hook isn't trusted, or a cached package is unusable (unless it has a `fallbackTrigger`, then it becomes a Jamf policy item).
 4. **Install.** Run the pre-hook, then the Jamf trigger or `installer -pkg`.

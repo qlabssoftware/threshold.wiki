@@ -9,7 +9,7 @@ Start with `results.json` (see [[Results and Monitoring]]) and `threshold check`
 | Was it the first login since boot? | Log out/in doesn't count. Restart. |
 | Is the user in `ignoredUsers`? | Ignored. |
 | `threshold check` → `upToDate` lists the item | Already at or above `targetVersion`. |
-| `threshold check` → `skipped: not installed` | Threshold only updates installed apps. |
+| `threshold check` → `skipped: not installed` | The app isn't on the Mac. Turn on **Install if missing** for that item to install it on new builds. |
 | `overall` is `BLOCKED` | See below. |
 | `overall` is `DISABLED` | `enabled` is `false`. |
 | `overall` is `CONFIG ERROR` | Fix the key it names. |
@@ -20,7 +20,7 @@ Start with `results.json` (see [[Results and Monitoring]]) and `threshold check`
 
 | Reason | Fix |
 |---|---|
-| `not installed` | The app isn't on the Mac. Threshold doesn't do first installs. |
+| `not installed` | The app isn't on the Mac and **Install if missing** is off for that item. |
 | `version unreadable: ...` | Wrong `appPath`/`versionKey`, or the `versionCommand` failed. Test with `sudo sh -c '<command>'`. |
 | `quarantined` | Failed 3 times for this target. Fix the cause, then bump `targetVersion` (or reset, see below). |
 | `version unchanged (...)` | The installer ran but the version didn't change. Common: Jamf policy not scoped to this Mac, wrong package, `targetVersion` higher than the package delivers, `versionKey` reading the wrong field. |
