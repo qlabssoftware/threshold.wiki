@@ -38,13 +38,14 @@ Item `state`: `done`, `failed`, `skipped`, `stillRunning`.
 | `FAILED: id,...` | These items failed. |
 | `STILL RUNNING: id,...` | These installs were still running at the cap. |
 | `QUARANTINED: id,...` | Skipped after repeated failures. |
+| `SKIPPED: id (reason), ...` | Out of date, but dropped before the window opened, e.g. `zscaler (cached package missing)` or `cisco (hook not trusted)`. Not a failure, so it retries every boot. Apps that simply aren't installed (with **Install if missing** off) aren't listed. Since 1.4.1. |
 | `BLOCKED: reason` | Nothing could run (e.g. `swiftDialog missing or untrusted`). See [[Troubleshooting]].. |
 | `DISABLED` | `enabled` is `false`. |
 | `OS BELOW MINIMUM: macOS 26.1 < 27` | The Mac is older than `minimumOSVersion`. Nothing ran. |
 | `CONFIG ERROR: ...` | The global config is invalid. |
 | `ERROR: ...` | Internal problem (e.g. boot session unknown, could not save state). |
 
-Several can be joined with `; `, e.g. `FAILED: zoom; QUARANTINED: slack`.
+Several can be joined with `; `, e.g. `FAILED: zoom; QUARANTINED: slack` or `SKIPPED: zscaler (cached package missing)`.
 
 ## Extension attribute
 

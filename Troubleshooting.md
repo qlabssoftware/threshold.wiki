@@ -11,6 +11,7 @@ Start with `results.json` (see [[Results and Monitoring]]) and `threshold check`
 | `threshold check` → `upToDate` lists the item | Already at or above `targetVersion`. |
 | `threshold check` → `skipped: not installed` | The app isn't on the Mac. Turn on **Install if missing** for that item to install it on new builds. |
 | `overall` is `BLOCKED` | See below. |
+| `overall` is `SKIPPED: ...` | Those apps were dropped before the window opened; the reason is in parentheses (see the table below). Add a `fallbackTrigger` to cached-package apps so a missing package becomes a Jamf install. |
 | `overall` is `DISABLED` | `enabled` is `false`. |
 | `overall` is `OS BELOW MINIMUM` | The Mac's macOS is older than `minimumOSVersion`. Expected until it upgrades. |
 | `overall` is `CONFIG ERROR` | Fix the key it names. |

@@ -100,7 +100,7 @@ Removed keys (`swiftDialogPath`, `jamfBinaryPath`, `minSwiftDialogVersion`, `hea
 | Source | Keys |
 |---|---|
 | `jamfTrigger` | `trigger`: Jamf custom event name, no spaces. |
-| `cachedPackage` | `packagePath`: absolute path to the `.pkg`, in a root-owned folder. `sha256`: 64 hex characters. `teamID`: 10-character Apple Team ID of the signer. |
+| `cachedPackage` | All three are required. `packagePath`: absolute path to the `.pkg`, in a root-owned folder. `sha256`: 64 hex characters. `teamID`: 10-character Apple Team ID of the signer. If the package is missing or fails a check at login, the app is skipped (reported as `SKIPPED`) unless it has a `fallbackTrigger`. |
 
 ### Optional
 
