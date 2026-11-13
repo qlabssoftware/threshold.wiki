@@ -16,6 +16,8 @@ login ─► reads profile again (this copy decides)
                                                                   jamf recon (background, if anything installed)
 ```
 
+If `minimumOSVersion` is set and the Mac's macOS is older, Threshold stops right after reading the profile: no blur, no installs, `overall` is `OS BELOW MINIMUM`. The check runs again at the next boot, so the first login after an OS upgrade goes ahead.
+
 The profile is read at boot and again at login. If the boot copy has no items (MDM may not have delivered the profile that early), Threshold waits and decides from the login copy.
 
 ## For each item

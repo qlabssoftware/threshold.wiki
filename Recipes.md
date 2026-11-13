@@ -98,6 +98,17 @@ Hooks must be root-owned and not writable by anyone else, all the way up to `/` 
 </array>
 ```
 
+## Hold updates until a macOS upgrade
+
+Deploy the profile now, but only run the updates once each Mac is on macOS 27 (or later):
+
+```xml
+<key>minimumOSVersion</key>
+<string>27</string>
+```
+
+On macOS 26 Threshold does nothing at login and reports `OS BELOW MINIMUM: macOS 26.x < 27`. The OS upgrade restarts the Mac, so the first login on macOS 27 runs the updates. It also runs on later versions (27.x, 28), so you don't need to change the profile for future upgrades. Use `26.4` and similar to require a point release.
+
 ## Pause everywhere
 
 Set `enabled` to `false` in the profile. Every Mac reports `DISABLED` and does nothing at login.

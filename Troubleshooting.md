@@ -12,6 +12,7 @@ Start with `results.json` (see [[Results and Monitoring]]) and `threshold check`
 | `threshold check` → `skipped: not installed` | The app isn't on the Mac. Turn on **Install if missing** for that item to install it on new builds. |
 | `overall` is `BLOCKED` | See below. |
 | `overall` is `DISABLED` | `enabled` is `false`. |
+| `overall` is `OS BELOW MINIMUM` | The Mac's macOS is older than `minimumOSVersion`. Expected until it upgrades. |
 | `overall` is `CONFIG ERROR` | Fix the key it names. |
 | `threshold check` → `testMode: true` | The test marker is present. Remove it. |
 | Profile not on the Mac | `sudo profiles show -type configuration`, look for `com.qlabs.threshold`. |

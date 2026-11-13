@@ -40,6 +40,7 @@ Item `state`: `done`, `failed`, `skipped`, `stillRunning`.
 | `QUARANTINED: id,...` | Skipped after repeated failures. |
 | `BLOCKED: reason` | Nothing could run (e.g. `swiftDialog missing or untrusted`). See [[Troubleshooting]].. |
 | `DISABLED` | `enabled` is `false`. |
+| `OS BELOW MINIMUM: macOS 26.1 < 27` | The Mac is older than `minimumOSVersion`. Nothing ran. |
 | `CONFIG ERROR: ...` | The global config is invalid. |
 | `ERROR: ...` | Internal problem (e.g. boot session unknown, could not save state). |
 

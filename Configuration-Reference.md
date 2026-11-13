@@ -14,6 +14,7 @@ All optional.
 |---|---|---|---|
 | `items` | array | `[]` | Updates to run, in order. |
 | `enabled` | boolean | `true` | Kill switch. `false` = do nothing, report `DISABLED`. |
+| `minimumOSVersion` | string | none | Only run on this macOS or later, e.g. `27` runs on macOS 27, 27.x, 28 and later. On an older macOS Threshold does nothing (no blur, no installs) and reports `OS BELOW MINIMUM`. See [Recipes](Recipes#hold-updates-until-a-macos-upgrade). Empty = any macOS. |
 | `capSeconds` | integer 30–3600 | `300` | When the blur lifts, no matter what. See [How It Works](How-It-Works#the-cap-rule). |
 | `title` | string | `Updating your Mac` | Dialog title. |
 | `message` | string | `Installing important updates. This usually takes a few minutes.` | Dialog message. |
