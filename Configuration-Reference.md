@@ -2,17 +2,50 @@
 
 Preference domain: **`com.qlabs.threshold`**. Only managed (MDM-delivered) preferences are read; anything a user sets locally is ignored.
 
-A working profile needs only `items`. Each version bump means editing `targetVersion` (and `sha256` for a cached package).
-
 Jamf Pro users: load `Packaging/com.qlabs.threshold.schema.json` as a custom schema and you get a form for all of this. Others: start from `Packaging/example.mobileconfig`.
 
-## Global keys
+## How the profile is laid out
 
-All optional.
+The profile has two levels:
+
+1. **Settings** at the top level. They apply to Threshold as a whole: when it runs, how long the blur stays, what the window says. All are optional.
+2. **`items`**, also at the top level: the list of apps to update. Each entry in the list is one app, with its own keys (`id`, `appPath`, `targetVersion`, ...).
+
+```xml
+<dict>
+    <!-- Settings: Threshold as a whole -->
+    <key>minimumOSVersion</key>
+    <string>27</string>
+    <key>capSeconds</key>
+    <integer>300</integer>
+
+    <!-- Apps: one <dict> per app, installed in this order -->
+    <key>items</key>
+    <array>
+        <dict>
+            <key>id</key>               <string>cisco-secure-client</string>
+            <key>displayName</key>      <string>Cisco Secure Client</string>
+            <key>appPath</key>          <string>/Applications/Cisco/Cisco Secure Client.app</string>
+            <key>targetVersion</key>    <string>5.1.6.103</string>
+            <key>source</key>           <string>jamfTrigger</string>
+            <key>trigger</key>          <string>threshold-cisco</string>
+        </dict>
+        <dict>
+            <key>id</key>               <string>zscaler</string>
+            <!-- ... -->
+        </dict>
+    </array>
+</dict>
+```
+
+The only thing a working profile needs is `items` with at least one app. Each time a vendor ships an update, edit that app's `targetVersion` (and `sha256` for a cached package).
+
+## Settings
+
+Top-level keys. All optional.
 
 | Key | Type | Default | Meaning |
 |---|---|---|---|
-| `items` | array | `[]` | Updates to run, in order. |
 | `enabled` | boolean | `true` | Kill switch. `false` = do nothing, report `DISABLED`. |
 | `minimumOSVersion` | string | none | Only run on this macOS or later, e.g. `27` runs on macOS 27, 27.x, 28 and later. On an older macOS Threshold does nothing (no blur, no installs) and reports `OS BELOW MINIMUM`. See [Recipes](Recipes#hold-updates-until-a-macos-upgrade). Empty = any macOS. |
 | `capSeconds` | integer 30–3600 | `300` | When the blur lifts, no matter what. See [How It Works](How-It-Works#the-cap-rule). |
@@ -37,7 +70,7 @@ The defaults suit most fleets.
 | `minFreeDiskGB` | number ≥ 0 | `5` | Skip installs below this much free space. |
 | `ignoredUsers` | array of strings | `[]` | Short names that never trigger Threshold (local admin, kiosk). |
 
-**An invalid global value means nothing runs** (`CONFIG ERROR: ...`). It never locks the screen.
+**An invalid setting means nothing runs** (`CONFIG ERROR: ...`). It never locks the screen.
 
 ### Fixed values (not configurable)
 
@@ -47,13 +80,17 @@ The defaults suit most fleets.
 
 Removed keys (`swiftDialogPath`, `jamfBinaryPath`, `minSwiftDialogVersion`, `healthTimeoutSeconds`, `hookTimeoutSeconds`, `networkCritical`) are ignored if an old profile still sets them.
 
-## Item keys
+## Apps (`items`)
+
+`items` is an array. Each entry is a dictionary describing one app. Threshold checks them at login and installs the out-of-date ones one at a time, in list order.
+
+`id` is the app's short, unique name inside Threshold. Users never see it; they see `displayName`. It's what `results.json`, the extension attribute (`FAILED: zscaler`), `threshold check` and the failure count use, so keep it the same over time: renaming it starts the app's failure count over.
 
 ### Required
 
 | Key | Type | Meaning |
 |---|---|---|
-| `id` | string | Stable ID for state, logs and results. Letters, digits, `.` `_` `-`. Unique. |
+| `id` | string | The app's short name in results and logs (see above). Letters, digits, `.` `_` `-`. Unique within `items`. |
 | `appPath` **or** `versionCommand` | string | Where to read the installed version: an app bundle, or a shell command (run as root with `/bin/sh -c`, 30 s limit) that prints the version. Exactly one. |
 | `targetVersion` | string | Minimum acceptable version. **Always use a string** (`"5.10"`, not `5.10`; a plist real turns `5.10` into `5.1`). |
 | `source` | `jamfTrigger` / `cachedPackage` | Where the installer comes from. |
@@ -83,7 +120,7 @@ Removed keys (`swiftDialogPath`, `jamfBinaryPath`, `minSwiftDialogVersion`, `hea
 
 Any `health*` key turns on the health check for that item. Use them for VPN/ZTNA clients so nobody gets released onto a Mac with no network.
 
-**An invalid item is skipped and reported; other items still run.**
+**An invalid app entry is skipped and reported; the other apps still run.**
 
 ## Finding the values
 
