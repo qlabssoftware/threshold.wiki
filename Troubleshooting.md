@@ -76,3 +76,5 @@ Collect `results.json`, the output of `threshold check`, and `log show --predica
 ## An install hangs behind the blur
 
 A policy or script that opens a window and waits for a click (for example `xcode-select --install`) waits forever behind the blur. On a test Mac, set **Blur the screen** off, restart and log in: you'll see the window. Use a silent install method instead (a package, or `installer -pkg`). Set **Status log** to `/var/log/install.log` to watch progress under the app while it installs.
+
+To get out from behind the blur while testing, set `quitKey` (e.g. `k`) and press **Cmd+K**, or run `sudo pkill -f "/Library/Application Support/Threshold/run/"` over SSH. The blur lifts on its own at `capSeconds` anyway.

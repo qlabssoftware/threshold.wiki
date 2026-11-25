@@ -109,3 +109,5 @@ A blurred full-screen swiftDialog window with your `title`, `message` and `icon`
 | Still installing | Installer still running at the cap |
 
 On failure, `supportText` is shown.
+
+Users can't close the window: there's no close button, and keyboard shortcuts (Cmd+Q, Cmd+W, ...) don't work. If you set `quitKey`, **Cmd + that key** closes it (for admins and help desk); updates already installing continue in the background.

@@ -12,6 +12,9 @@ Nothing happens. No blur, no window.
 **Can a user get stuck behind the blur?**
 No. It lifts at `capSeconds` (default 5 min) no matter what, and the dialog has its own timer in case the daemon dies.
 
+**Can an admin close the window early?**
+Yes, if you set `quitKey` in the profile (1.5.0+): Cmd + that key closes the window and lifts the blur. Updates already installing keep going in the background. Without `quitKey`, nobody can close it from the keyboard; remotely, `sudo pkill -f "/Library/Application Support/Threshold/run/"` closes it.
+
 **Will it kill an installer that's taking too long?**
 Never. The blur lifts, the install continues, and the user sees a small "still updating, don't restart" window.
 

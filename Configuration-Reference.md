@@ -53,7 +53,7 @@ Top-level keys. All optional.
 | `message` | string | `Installing important updates. This usually takes a few minutes.` | Dialog message. |
 | `icon` | string | none | Dialog icon: path or URL (your logo). |
 | `windowStyle` | string | `modern` | `modern`: app cards with a progress bar (swiftDialog 3.0.1+). `classic`: a simple list. With swiftDialog older than 3.0.1, Threshold uses `classic` automatically. Both follow the user's light or dark mode. |
-| `blurScreen` | bool | `true` | `false`: no blur; the progress window shows over a usable desktop (it still can't be closed). For testing and gentler rollouts. Users can work, or restart, while updates install. |
+| `blurScreen` | bool | `true` | `false`: no blur; the progress window shows over a usable desktop (it still can't be closed, unless you set `quitKey`). For testing and gentler rollouts. Users can work, or restart, while updates install. |
 | `statusLog` | string | none | Full path of a log file (e.g. `/var/log/install.log`). While an app waits or installs, the newest line of the log is shown under it, with the timestamp, host and process prefix removed. Users see this text. |
 | `supportText` | string | `If this keeps happening, contact IT.` | Shown when something fails (classic window only). |
 
@@ -68,6 +68,7 @@ The defaults suit most fleets.
 | `minBatteryPercent` | integer 0–100 | `20` | On battery, skip installs below this. |
 | `requireAC` | boolean | `false` | Only install on AC power. |
 | `minFreeDiskGB` | number ≥ 0 | `5` | Skip installs below this much free space. |
+| `quitKey` | string, one letter or digit | none | Admin escape hatch: **Cmd + this key** closes the Threshold window and lifts the blur. Updates already installing keep going in the background and results are still recorded. Not set = the window can't be closed from the keyboard. Anyone who learns the key can skip the window, so avoid common shortcuts (`q`, `w`, `c`, `v`) and don't publish it to users. Since 1.5.0. |
 | `ignoredUsers` | array of strings | `[]` | Short names that never trigger Threshold (local admin, kiosk). |
 
 **An invalid setting means nothing runs** (`CONFIG ERROR: ...`). It never locks the screen.
