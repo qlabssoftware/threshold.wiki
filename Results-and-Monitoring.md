@@ -2,7 +2,7 @@
 
 ## results.json
 
-`/Library/Application Support/Threshold/results.json`, rewritten after every run.
+`/Library/Application Support/Threshold/results.json`, rewritten after every run. It holds the **last run only**, not history: an app skipped this boot is retried next boot, and the file then shows that run's outcome. The one boot that doesn't rewrite it is when the user had already been logged in for more than 10 minutes (Threshold steps aside), so check `runAt` / `bootSession`. For history, use the extension attribute in Jamf inventory or the log in `/Library/Logs/Threshold`.
 
 ```json
 {
@@ -35,10 +35,10 @@ Item `state`: `done`, `failed`, `skipped`, `stillRunning`.
 | Value | Meaning |
 |---|---|
 | `OK` | Everything needed was done, or nothing was needed. |
-| `FAILED: id,...` | These items failed. |
+| `FAILED: id,...` | These items failed. Includes a failed pre-install hook and `cancelled at cap` (since 1.5.1). |
 | `STILL RUNNING: id,...` | These installs were still running at the cap. |
 | `QUARANTINED: id,...` | Skipped after repeated failures. |
-| `SKIPPED: id (reason), ...` | Out of date, but dropped before the window opened, e.g. `zscaler (cached package missing)` or `cisco (hook not trusted)`. Not a failure, so it retries every boot. Apps that simply aren't installed (with **Install if missing** off) aren't listed. Since 1.4.1. |
+| `SKIPPED: id (reason), ...` | Out of date but not installed this run, and not a failure, so it retries next boot. Either dropped before the window opened, e.g. `zscaler (cached package missing)` or `cisco (hook not trusted)` (since 1.4.1), or skipped during the run, e.g. `zscaler (not started (cap))` or `Jamf Pro server unreachable` (since 1.5.1). Apps that simply aren't installed (with **Install if missing** off) aren't listed. |
 | `BLOCKED: reason` | Nothing could run (e.g. `swiftDialog missing or untrusted`). See [[Troubleshooting]].. |
 | `DISABLED` | `enabled` is `false`. |
 | `OS BELOW MINIMUM: macOS 26.1 < 27` | The Mac is older than `minimumOSVersion`. Nothing ran. |
